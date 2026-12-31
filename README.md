@@ -10,9 +10,9 @@ Node.js 22 or newer.
 ## Getting started
 
 ```bash
-npm install
+npm ci
 npm run build
-npm start -- --port 8000
+npm start -- --host 127.0.0.1 --port 8000 --data splitpot.json
 ```
 
 Then open http://127.0.0.1:8000.
