@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Splitpot</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Splitpot</h1>
+    <p class="tagline">Who paid for what, who owes whom, and how to settle up.</p>
+  </header>
+
+  <div id="message" class="message" role="alert" aria-live="assertive" hidden>
+    <span id="message-text"></span>
+    <button type="button" id="message-close" class="link-button" aria-label="Dismiss message">Dismiss</button>
+  </div>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="people-heading">
+      <h2 id="people-heading">People</h2>
+      <form id="person-form" class="stack" novalidate>
+        <label for="person-name">Name</label>
+        <div class="row">
+          <input id="person-name" name="name" type="text" maxlength="50" autocomplete="off" required>
+          <button type="submit">Add person</button>
+        </div>
+      </form>
+      <p id="people-empty" class="empty">No people yet.</p>
+      <ul id="people-list" class="item-list"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="balances-heading">
+      <h2 id="balances-heading">Balances</h2>
+      <p class="hint">Positive: the group owes this person. Negative: this person owes the group.</p>
+      <p id="balances-empty" class="empty">No people yet.</p>
+      <table id="balances-table" class="data-table" hidden>
+        <thead>
+          <tr><th scope="col">Person</th><th scope="col" class="num">Balance</th></tr>
+        </thead>
+        <tbody id="balances-body"></tbody>
+      </table>
+    </section>
+
+    <section class="card" aria-labelledby="settlement-heading">
+      <h2 id="settlement-heading">Settlement</h2>
+      <p class="hint">These payments settle every balance.</p>
+      <p id="settlement-empty" class="empty">Everyone is settled up.</p>
+      <ol id="settlement-list" class="item-list"></ol>
+    </section>
+
+    <section class="card wide" aria-labelledby="expenses-heading">
+      <h2 id="expenses-heading">Expenses</h2>
+      <form id="expense-form" class="stack" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="expense-description">Description</label>
+            <input id="expense-description" name="description" type="text" maxlength="100" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="expense-amount">Amount</label>
+            <input id="expense-amount" name="amount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="expense-paid-by">Paid by</label>
+            <select id="expense-paid-by" name="paid_by" required></select>
+          </div>
+        </div>
+        <fieldset class="participants">
+          <legend>Participants and shares</legend>
+          <p id="participants-empty" class="empty">Add people first.</p>
+          <div id="participants-list" class="participants-list"></div>
+          <div class="row small">
+            <button type="button" id="participants-all" class="secondary">Select all</button>
+            <button type="button" id="participants-none" class="secondary">Select none</button>
+          </div>
+        </fieldset>
+        <div class="row">
+          <button type="submit">Add expense</button>
+        </div>
+      </form>
+      <p id="expenses-empty" class="empty">No expenses yet.</p>
+      <ul id="expenses-list" class="item-list"></ul>
+    </section>
+
+    <section class="card wide" aria-labelledby="payments-heading">
+      <h2 id="payments-heading">Payments</h2>
+      <form id="payment-form" class="stack" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="payment-from">From</label>
+            <select id="payment-from" name="from" required></select>
+          </div>
+          <div class="field">
+            <label for="payment-to">To</label>
+            <select id="payment-to" name="to" required></select>
+          </div>
+          <div class="field">
+            <label for="payment-amount">Amount</label>
+            <input id="payment-amount" name="amount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" required>
+          </div>
+        </div>
+        <div class="row">
+          <button type="submit">Add payment</button>
+        </div>
+      </form>
+      <p id="payments-empty" class="empty">No payments yet.</p>
+      <ul id="payments-list" class="item-list"></ul>
+    </section>
+  </main>
+</body>
+</html>
